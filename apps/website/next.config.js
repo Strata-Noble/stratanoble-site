@@ -45,17 +45,15 @@ const nextConfig = {
       ...(!dev ? [{
         source: '/(|about|contact|systems-audit|operations-buildout|services|how-it-works|proof|q-suite|tools|achievery|privacy|terms|accessibility|cookies)',
         headers: [
-          // Browsers always revalidate; Netlify's edge + durable cache hold the
-          // prerendered HTML until the next deploy (each deploy purges the cache).
-          // A short s-maxage here made the durable cache go stale and forced every
-          // visit through the serverless function (10s+ cold starts).
+          // The Netlify Next.js runtime builds its CDN rule from Cache-Control:
+          // s-maxage/stale-while-revalidate go to the edge + durable cache and are
+          // stripped from what browsers see. A separately set
+          // Netlify-CDN-Cache-Control is dropped, and a max-age=0 rule with no swr
+          // means nothing is cached (every visit hits the function: cold starts).
+          // Each deploy purges the cache, so a 1-year edge lifetime is safe.
           {
             key: 'Cache-Control',
-            value: 'public, max-age=0, must-revalidate',
-          },
-          {
-            key: 'Netlify-CDN-Cache-Control',
-            value: 'public, durable, s-maxage=31536000, stale-while-revalidate=31536000',
+            value: 'public, max-age=0, s-maxage=31536000, stale-while-revalidate=31536000',
           },
         ],
       }] : []),
