@@ -7,7 +7,7 @@ import Script from 'next/script';
 import { Suspense } from 'react';
 
 import { Analytics } from '@/components/Analytics';
-import { ClientToastProvider } from '@strata-noble/ui';
+import { ClientToastProvider } from '@strata-noble/ui/ClientToastProvider';
 import { buildGlobalJsonLdGraph } from '@/lib/seo/json-ld';
 
 const playfairDisplay = Playfair_Display({
@@ -203,28 +203,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           src="https://plausible.io/js/script.js"
           strategy="lazyOnload"
         />
-                {/* Service Worker Registration */}
-        {process.env.NODE_ENV === 'production' && (
-          <Script
-            id="sw-register"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `
-                if ('serviceWorker' in navigator) {
-                  window.addEventListener('load', function() {
-                    navigator.serviceWorker.register('/sw.js')
-                      .then(function(registration) {
-                        console.log('SW registered: ', registration);
-                      })
-                      .catch(function(registrationError) {
-                        console.log('SW registration failed: ', registrationError);
-                      });
-                  });
-                }
-              `,
-            }}
-          />
-        )}
       </body>
     </html>
   );

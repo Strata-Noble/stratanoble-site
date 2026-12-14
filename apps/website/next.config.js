@@ -45,9 +45,17 @@ const nextConfig = {
       ...(!dev ? [{
         source: '/(|about|contact|systems-audit|operations-buildout|services|how-it-works|proof|q-suite|tools|achievery|privacy|terms|accessibility|cookies)',
         headers: [
+          // Browsers always revalidate; Netlify's edge + durable cache hold the
+          // prerendered HTML until the next deploy (each deploy purges the cache).
+          // A short s-maxage here made the durable cache go stale and forced every
+          // visit through the serverless function (10s+ cold starts).
           {
             key: 'Cache-Control',
-            value: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400, must-revalidate',
+            value: 'public, max-age=0, must-revalidate',
+          },
+          {
+            key: 'Netlify-CDN-Cache-Control',
+            value: 'public, durable, s-maxage=31536000, stale-while-revalidate=31536000',
           },
         ],
       }] : []),
