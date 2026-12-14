@@ -1,6 +1,6 @@
 import * as React from "react"
 import * as TabsPrimitive from "@radix-ui/react-tabs"
-import { cn } from "@strata-noble/utils"
+import { cn } from '@strata-noble/utils/utils'
 
 const Tabs = TabsPrimitive.Root
 

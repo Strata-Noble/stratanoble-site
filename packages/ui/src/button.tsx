@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-import { cn } from '@strata-noble/utils';
+import { cn } from '@strata-noble/utils/utils';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline';

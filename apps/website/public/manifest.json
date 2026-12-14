@@ -1,0 +1,11 @@
+{
+  "name": "Strata Noble",
+  "short_name": "Strata Noble",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0E1A2B",
+  "theme_color": "#0E1A2B",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
